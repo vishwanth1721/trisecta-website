@@ -1,0 +1,9 @@
+﻿{
+  "name": "trisecta-corporate-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium corporate portfolio website for TriSecta with admin dashboard",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

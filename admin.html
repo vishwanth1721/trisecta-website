@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TriSecta Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="admin-card" data-admin-login>
+      <h1 style="margin:0 0 .4rem;font-family:'Sora',sans-serif;">TriSecta Admin</h1>
+      <p style="margin:0 0 1rem;color:#4f648c;">Secure access for authorized administrator only.</p>
+      <form class="admin-form" data-login-form>
+        <div class="admin-row">
+          <div>
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required />
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Sign In</button>
+      </form>
+      <p class="form-note">Run through the Node server for admin access. Set `ADMIN_USER`, `ADMIN_SALT`, and `ADMIN_PASS_HASH` in production.</p>
+    </section>
+
+    <section class="admin-card hidden" data-admin-dashboard>
+      <div style="display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap;">
+        <h2 style="margin:0;font-family:'Sora',sans-serif;">Content Manager</h2>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" data-reload-content>Reload</button>
+          <button type="button" class="btn btn-primary" data-save-content>Save Changes</button>
+          <button type="button" class="btn btn-outline" data-logout>Log Out</button>
+        </div>
+      </div>
+      <p class="form-note">Edit website text, services, portfolio projects, process, and contact details in JSON format.</p>
+      <textarea data-content-editor spellcheck="false" style="min-height:480px;font-family:Consolas,monospace;"></textarea>
+      <p class="form-note" data-admin-status>Ready.</p>
+    </section>
+  </main>
+
+  <script src="./admin.js" defer></script>
+</body>
+</html>
